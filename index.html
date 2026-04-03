@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDU Student Result Portal</title>
+    <link rel="stylesheet" href="ddu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="portal-wrapper">
+        <header class="university-header">
+            <h1>DDU GORAKHPUR</h1>
+            <p>Student Result Portal - Session 2025-26</p>
+        </header>
+
+        <div id="login-container" class="login-card">
+            <div class="card-header">
+                <i class="fas fa-user-graduate main-icon"></i>
+                <h2>Student Login</h2>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Enrollment Number</label>
+                    <div class="input-field">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="enrollNo" placeholder="Enter Enrollment No." required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-view">View Result</button>
+            </form>
+        </div>
+
+        <div id="result-container" class="result-display" style="display: none;">
+            <div class="result-controls">
+                <span>Showing Result for: <b id="displayEnroll"></b></span>
+                <button onclick="window.location.reload()" class="btn-back">Logout</button>
+            </div>
+            <iframe src="resut.pdf" width="100%" height="600px"></iframe>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const roll = document.getElementById('enrollNo').value;
+            
+            document.getElementById('displayEnroll').innerText = roll;
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
